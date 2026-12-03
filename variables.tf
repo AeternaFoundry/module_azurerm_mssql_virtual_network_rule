@@ -15,6 +15,6 @@ EOT
     subnet_id                            = string
     ignore_missing_vnet_service_endpoint = optional(bool)
   }))
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 

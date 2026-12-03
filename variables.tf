@@ -15,6 +15,14 @@ EOT
     subnet_id                            = string
     ignore_missing_vnet_service_endpoint = optional(bool)
   }))
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_virtual_network_rules : (
+        (length(v.name) >= 2 && length(v.name) <= 64) && (can(regex("^[A-Za-z0-9-\\._]*$", v.name))) && (!can(regex("-$", v.name))) && (!can(regex("\\.$", v.name))) && (!can(regex("^[\\._-]", v.name)))
+      )
+    ])
+    error_message = "all of: must be between 2 and 64 characters; can only contain alphanumeric characters, underscores, periods and hyphens; cannot end with a hyphen; cannot end with a period; cannot start with a period, underscore or hyphen"
+  }
+  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 

@@ -34,6 +34,14 @@ EOT
     ])
     error_message = "all of: must be between 2 and 64 characters; can only contain alphanumeric characters, underscores, periods and hyphens; cannot end with a hyphen; cannot end with a period; cannot start with a period, underscore or hyphen"
   }
-  # Note: 3 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_virtual_network_rules : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.subnet_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
